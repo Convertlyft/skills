@@ -27,7 +27,6 @@ A tool marked "via `cvl_call_read`" is not in the default tool list: find it wit
 | `cvl_change_undo` | Undo a change marker | writes | direct | none (MCP only) | `changes:write` |
 | `cvl_recall` | What this workspace already knows | reads | direct | `GET https://convertlyft.com/api/tools/cvl_recall` | `memory:read` |
 | `cvl_remember` | Record what you concluded | writes | direct | `POST https://convertlyft.com/api/memory` | `memory:write` |
-| `cvl_board_list` | What is waiting on this workspace | reads | via `cvl_call_read` | `GET https://convertlyft.com/api/tools/cvl_board_list` | `board:read` |
 | `cvl_proposals_list` | What is queued for the owner to decide | reads | via `cvl_call_read` | `GET https://convertlyft.com/api/tools/cvl_proposals_list` | `proposals:read` |
 | `cvl_propose` | Put a fix in front of the owner | writes | direct | none (MCP only) | `proposals:write` |
 | `cvl_operator_run` | Ask for today’s operator run | writes | direct | `POST https://convertlyft.com/api/operator/run` | `operator:run` |
@@ -47,7 +46,6 @@ A tool marked "via `cvl_call_read`" is not in the default tool list: find it wit
 | `cvl_page_attention` | How far down a page people get | reads | via `cvl_call_read` | `GET https://convertlyft.com/api/tools/cvl_page_attention` | `sessions:read` |
 | `cvl_watch` | What tripped since the last look | reads | via `cvl_call_read` | `GET https://convertlyft.com/api/tools/cvl_watch` | `sessions:read` |
 | `cvl_live_feed` | What the Live page is showing | reads | via `cvl_call_read` | `GET https://convertlyft.com/api/tools/cvl_live_feed` | `sessions:read` |
-| `cvl_recommendations` | What established practice says about this site | reads | via `cvl_call_read` | `GET https://convertlyft.com/api/tools/cvl_recommendations` | `sessions:read` |
 | `cvl_page_conversions` | Which pages the sales and enquiries came from | reads | via `cvl_call_read` | `GET https://convertlyft.com/api/tools/cvl_page_conversions` | `sessions:read` |
 | `cvl_page_speed` | How fast each page is | reads | via `cvl_call_read` | `GET https://convertlyft.com/api/tools/cvl_page_speed` | `sessions:read` |
 | `cvl_run_crawl` | Crawl this site | writes | direct | none (MCP only) | `crawl:run` |
@@ -67,13 +65,11 @@ A tool marked "via `cvl_call_read`" is not in the default tool list: find it wit
 | `cvl_seo_untrack_keywords` | Stop tracking searches | writes | direct | `POST https://convertlyft.com/api/tools/cvl_seo_untrack_keywords` | `seo:write` |
 | `cvl_seo_set_competitor_state` | Pin or hide a competitor | writes | direct | `POST https://convertlyft.com/api/tools/cvl_seo_set_competitor_state` | `seo:write` |
 | `cvl_seo_brief_keywords` | Add or skip keywords in an SEO content brief | writes | direct | `POST https://convertlyft.com/api/tools/cvl_seo_brief_keywords` | `seo:write` |
-| `cvl_seo_issue_on_purpose` | Mark a Site audit issue as on purpose (deprecated: use cvl_seo_issue_not_a_problem) | writes | direct | `POST https://convertlyft.com/api/tools/cvl_seo_issue_on_purpose` | `seo:write` |
 | `cvl_seo_opportunity_track` | Track an SEO to-do | writes | direct | `POST https://convertlyft.com/api/tools/cvl_seo_opportunity_track` | `seo:write` |
 | `cvl_seo_set_keyword_money` | Money keyword or not | writes | direct | `POST https://convertlyft.com/api/tools/cvl_seo_set_keyword_money` | `seo:write` |
 | `cvl_seo_map_keyword_page` | Map a search to a page | writes | direct | `POST https://convertlyft.com/api/tools/cvl_seo_map_keyword_page` | `seo:write` |
 | `cvl_seo_add_keywords` | Add searches | writes | direct | `POST https://convertlyft.com/api/tools/cvl_seo_add_keywords` | `seo:write` |
 | `cvl_seo_run_flow` | Run the SEO chain | writes | direct | `POST https://convertlyft.com/api/tools/cvl_seo_run_flow` | `seo:write` |
-| `cvl_seo_write_fix` | Write the fix for a Site audit issue (retired) | writes | direct | `POST https://convertlyft.com/api/tools/cvl_seo_write_fix` | `seo:write` |
 | `cvl_seo_make_brief` | Generate a competitor page brief | writes | direct | `POST https://convertlyft.com/api/tools/cvl_seo_make_brief` | `seo:write` |
 | `cvl_seo_add_market` | Add a market | writes | direct | `POST https://convertlyft.com/api/tools/cvl_seo_add_market` | `seo:write` |
 | `cvl_public_seo_scan` | SEO scan of any public site (no account needed) | writes | direct | `GET https://convertlyft.com/api/tools/cvl_public_seo_scan` | none |
@@ -133,6 +129,13 @@ A tool marked "via `cvl_call_read`" is not in the default tool list: find it wit
 | `cvl_seo_long_tail` | Long-tail searches from seed searches | writes | direct | `POST https://convertlyft.com/api/tools/cvl_seo_long_tail` | `seo:write` |
 | `cvl_site_context` | What the owner says about this site | reads | direct | `GET https://convertlyft.com/api/tools/cvl_site_context` | `reports:read` |
 | `cvl_set_site_context` | Save what the owner says about this site | writes | direct | `POST https://convertlyft.com/api/tools/cvl_set_site_context` | `seo:write` |
+| `cvl_funnel_stopped` | Who stopped at a funnel step | reads | via `cvl_call_read` | `GET https://convertlyft.com/api/tools/cvl_funnel_stopped` | `reports:read` |
+| `cvl_click_map` | Where on one page people click, element by element | reads | via `cvl_call_read` | `GET https://convertlyft.com/api/tools/cvl_click_map` | `sessions:read` |
+| `cvl_breakdown` | Visitors broken down by any field | reads | via `cvl_call_read` | `GET https://convertlyft.com/api/tools/cvl_breakdown` | `reports:read` |
+| `cvl_breakdown_fields` | The fields a breakdown can use, and one field’s values | reads | via `cvl_call_read` | `GET https://convertlyft.com/api/tools/cvl_breakdown_fields` | `reports:read` |
+| `cvl_visitors_list` | The people behind a breakdown | reads | via `cvl_call_read` | `GET https://convertlyft.com/api/tools/cvl_visitors_list` | `sessions:read` |
+| `cvl_visitor_trail` | What one person did | reads | via `cvl_call_read` | `GET https://convertlyft.com/api/tools/cvl_visitor_trail` | `sessions:read` |
+| `cvl_outbound_links` | The other sites people left for | reads | via `cvl_call_read` | `GET https://convertlyft.com/api/tools/cvl_outbound_links` | `reports:read` |
 | `cvl_search_tools` | Find a tool | reads | direct | none (MCP only) | not in manifest |
 | `cvl_call_read` | Run a read tool | reads | direct | none (MCP only) | not in manifest |
 | `cvl_skills_list` | List the Convertlyft skills | reads | direct | none (MCP only) | not in manifest |
