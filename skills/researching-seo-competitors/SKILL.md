@@ -158,9 +158,8 @@ These record choices in Convertlyft. Nothing on the site changes and nothing is 
 the opt-in `seo:write` scope, which the owner only grants if they gave the right. **Ask the owner
 before each one**, naming exactly what will be recorded.
 
-- `cvl_seo_set_competitor_state` — pin a competitor (always used), dismiss one (hidden 180 days, or
-  until it shares twice as many money keywords), or clear the choice. An authority site cannot be
-  pinned.
+- `cvl_seo_set_competitor_state` — pin a competitor (always used), dismiss one (hidden 180 days), or
+  clear the choice. An authority site cannot be pinned.
 - `cvl_seo_opportunity_track` — act on a to-do by tracking its search.
 - `cvl_seo_track_keywords` / `cvl_seo_untrack_keywords` — add searches to, or remove them from,
   rank tracking in a market. Checks follow the market's existing schedule.
